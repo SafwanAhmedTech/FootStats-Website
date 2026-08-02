@@ -272,13 +272,26 @@ def fixtures():
 
         headers=headers,
 
-        cache_time=300
+        cache_time=60
 
     )
 
-    fixtures = data["matches"]
+    matches = data["matches"]
 
-    for fixture in fixtures:
+    live_matches = []
+    fixtures = []
+
+    for match in matches:
+
+        if match["status"] in ["IN_PLAY", "PAUSED"]:
+
+            live_matches.append(match)
+
+        elif match["status"] in ["TIMED", "SCHEDULED"]:
+
+            fixtures.append(match)
+
+    for fixture in live_matches + fixtures:
 
         dt = datetime.fromisoformat(
             fixture["utcDate"].replace("Z", "+00:00")
@@ -290,6 +303,7 @@ def fixtures():
 
     return render_template(
         "fixtures.html",
+        live_matches=live_matches,
         fixtures=fixtures
     )
 

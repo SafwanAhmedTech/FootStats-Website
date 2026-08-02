@@ -2,6 +2,51 @@
 
 {% block body %}
 
+{% if live_matches %}
+
+<h2>🔴 Live Matches</h2>
+
+{% for fixture in live_matches %}
+
+<div class="fixture-card">
+
+    <div class="fixture-teams">
+
+        <div class="team">
+            <img src="{{ fixture.homeTeam.crest }}">
+            {{ fixture.homeTeam.shortName }}
+        </div>
+
+        <div class="vs">
+
+            {{ fixture.score.fullTime.home }} -
+            {{ fixture.score.fullTime.away }}
+
+        </div>
+
+        <div class="team">
+            {{ fixture.awayTeam.shortName }}
+            <img src="{{ fixture.awayTeam.crest }}">
+        </div>
+
+    </div>
+
+    <div class="fixture-info">
+
+        <span class="live">🔴 LIVE</span>
+
+    </div>
+
+    <a href="/match/{{ fixture.id }}" class="details-btn">
+        Match Details
+    </a>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
 <h1>Premier League Fixtures</h1>
 
 {% for fixture in fixtures %}
