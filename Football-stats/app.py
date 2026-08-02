@@ -214,11 +214,11 @@ def team(team_id):
 
     position = None
 
-    for team in standings:
+    for row in standings:
 
-        if team["team"]["id"] == team_id:
+        if row["team"]["id"] == team_id:
 
-            position = team
+            position = row
 
             break
 
