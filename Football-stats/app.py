@@ -123,6 +123,10 @@ def team(team_id):
         cache_time=43200
 
     )
+    if not club or "id" not in club:
+
+        return render_template("404.html"), 404
+    
     squad = club.get("squad", [])
 
     # Get upcoming fixtures
@@ -390,7 +394,7 @@ def search():
 
                 return redirect(f"/team/{team['id']}")
 
-    return "Team not found"
+    return render_template("404.html"), 404
 
 @app.route("/match/<int:match_id>")
 def match(match_id):
@@ -415,6 +419,10 @@ def match(match_id):
         if fixture["id"] == match_id:
             selected_match = fixture
             break
+
+    if selected_match is None:
+
+        return render_template("404.html"), 404
 
     # Format the date and time
     if selected_match:
@@ -454,6 +462,18 @@ def get_cached_data(key, url, headers, params=None, cache_time=300):
     CACHE[key] = (data, current_time)
 
     return data
+
+
+@app.errorhandler(404)
+def page_not_found(error):
+
+    return render_template("404.html"), 404
+
+
+@app.errorhandler(500)
+def server_error(error):
+
+    return render_template("500.html"), 500
 
 if __name__ == '__main__':
     app.run(debug=True)
