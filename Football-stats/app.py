@@ -3,6 +3,7 @@ import requests
 from dotenv import load_dotenv
 import os
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import time
 
 app = Flask(__name__)
@@ -111,7 +112,10 @@ def team(team_id):
         "X-Auth-Token": FOOTBALL_DATA_KEY
     }
 
-    # Get team information
+    # --------------------------------------------------
+    # 1. Get team information
+    # --------------------------------------------------
+
     club = get_cached_data(
 
         key=f"TEAM_{team_id}",
@@ -123,13 +127,19 @@ def team(team_id):
         cache_time=43200
 
     )
+
     if not club or "id" not in club:
 
         return render_template("404.html"), 404
-    
+
+    # Squad may not be available for every team
     squad = club.get("squad", [])
 
-    # Get upcoming fixtures
+
+    # --------------------------------------------------
+    # 2. Get upcoming fixtures
+    # --------------------------------------------------
+
     fixture_data = get_cached_data(
 
         key=f"FIXTURES_{team_id}",
@@ -147,10 +157,13 @@ def team(team_id):
 
     )
 
-    fixtures = fixture_data["matches"]
+    fixtures = fixture_data.get("matches", [])
 
-    
-    # Get last 5 results
+
+    # --------------------------------------------------
+    # 3. Get last 5 results
+    # --------------------------------------------------
+
     result_data = get_cached_data(
 
         key=f"RESULTS_{team_id}",
@@ -168,7 +181,12 @@ def team(team_id):
 
     )
 
-    results = result_data["matches"]
+    results = result_data.get("matches", [])
+
+
+    # --------------------------------------------------
+    # 4. Calculate form
+    # --------------------------------------------------
 
     form = []
 
@@ -177,7 +195,6 @@ def team(team_id):
         home_goals = match["score"]["fullTime"]["home"]
         away_goals = match["score"]["fullTime"]["away"]
 
-        # Is this team the home team?
         if match["homeTeam"]["id"] == team_id:
 
             if home_goals > away_goals:
@@ -189,7 +206,6 @@ def team(team_id):
             else:
                 form.append("D")
 
-        # Otherwise they are the away team
         else:
 
             if away_goals > home_goals:
@@ -200,40 +216,104 @@ def team(team_id):
 
             else:
                 form.append("D")
-    
-    # Get league table
-    table_data = get_cached_data(
 
-        key="PL_TABLE",
 
-        url="https://api.football-data.org/v4/competitions/PL/standings",
+    # --------------------------------------------------
+    # 5. Find which league the team belongs to
+    # --------------------------------------------------
 
-        headers=headers,
+    league_codes = {
+        "PL": "Premier League",
+        "PD": "La Liga",
+        "BL1": "Bundesliga",
+        "SA": "Serie A",
+        "FL1": "Ligue 1"
+    }
 
-        cache_time=600
+    team_league = None
 
-    )
+    for league_code in league_codes:
 
-    standings = table_data["standings"][0]["table"]
+        league_data = get_cached_data(
 
-    position = None
+            key=f"LEAGUE_TEAMS_{league_code}",
 
-    for row in standings:
+            url=f"https://api.football-data.org/v4/competitions/{league_code}/teams",
 
-        if row["team"]["id"] == team_id:
+            headers=headers,
 
-            position = row
+            cache_time=86400
+
+        )
+
+        for league_team in league_data.get("teams", []):
+
+            if league_team["id"] == team_id:
+
+                team_league = league_code
+
+                break
+
+        if team_league:
 
             break
 
+
+    # --------------------------------------------------
+    # 6. Get the correct league table
+    # --------------------------------------------------
+
+    position = None
+
+    if team_league:
+
+        table_data = get_cached_data(
+
+            key=f"{team_league}_TABLE",
+
+            url=f"https://api.football-data.org/v4/competitions/{team_league}/standings",
+
+            headers=headers,
+
+            cache_time=600
+
+        )
+
+        standings = table_data.get("standings", [])
+
+        if standings:
+
+            table = standings[0].get("table", [])
+
+            for row in table:
+
+                if row["team"]["id"] == team_id:
+
+                    position = row
+
+                    break
+
+
+    # --------------------------------------------------
+    # 7. Render team page
+    # --------------------------------------------------
+
     return render_template(
+
         "team.html",
+
         club=club,
+
         fixtures=fixtures,
+
         results=results,
+
         form=form,
+
         position=position,
+
         squad=squad
+
     )
 
 @app.route("/table")
@@ -301,9 +381,10 @@ def fixtures():
             fixture["utcDate"].replace("Z", "+00:00")
         )
 
-        fixture["formatted_date"] = dt.strftime("%d %B %Y")
+        uk_time = dt.astimezone(ZoneInfo("Europe/London"))
 
-        fixture["formatted_time"] = dt.strftime("%H:%M")
+        fixture["formatted_date"] = uk_time.strftime("%d %B %Y")
+        fixture["formatted_time"] = uk_time.strftime("%H:%M")
 
     return render_template(
         "fixtures.html",
