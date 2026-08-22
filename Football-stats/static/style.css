@@ -343,6 +343,8 @@ button:hover{
 
     margin-bottom:20px;
 
+    gap:20px;
+
 }
 
 .team{
@@ -356,6 +358,8 @@ button:hover{
     font-size:20px;
 
     font-weight:bold;
+
+    flex: 1;
 
 }
 
@@ -728,4 +732,24 @@ footer a:hover {
 
     color: #8b0000;
 
+}
+
+.result-score{
+    font-size:32px;
+    font-weight:bold;
+    color:#d05cff;
+    min-width:100px;
+    text-align:center;
+}
+
+.team:last-child{
+    justify-content:flex-end;
+}
+
+.result-score{
+    font-size:32px;
+    font-weight:bold;
+    color:#d05cff;
+    min-width:100px;
+    text-align:center;
 }

@@ -4,24 +4,79 @@
 
 <h1>Premier League Results</h1>
 
-{% for match in matches %}
+<div class="results-list">
 
-{% if match.status == "FINISHED" %}
+    {% for match in matches %}
 
-<div class="fixture-card">
+        {% if match.status == "FINISHED" %}
 
-    <h2>
-        {{ match.homeTeam.name }}
-        {{ match.score.fullTime.home }}
-        -
-        {{ match.score.fullTime.away }}
-        {{ match.awayTeam.name }}
-    </h2>
+        <div class="fixture-card">
+
+            <div class="fixture-teams">
+
+                <!-- Home team -->
+                <div class="team">
+
+                    {% if match.homeTeam.crest %}
+                        <img
+                            src="{{ match.homeTeam.crest }}"
+                            width="50"
+                            height="50"
+                        >
+                    {% endif %}
+
+                    <span>
+                        {{ match.homeTeam.name }}
+                    </span>
+
+                </div>
+
+
+                <!-- Score -->
+                <div class="result-score">
+
+                    {{ match.score.fullTime.home }}
+
+                    <span>-</span>
+
+                    {{ match.score.fullTime.away }}
+
+                </div>
+
+
+                <!-- Away team -->
+                <div class="team">
+
+                    <span>
+                        {{ match.awayTeam.name }}
+                    </span>
+
+                    {% if match.awayTeam.crest %}
+                        <img
+                            src="{{ match.awayTeam.crest }}"
+                            width="50"
+                            height="50"
+                        >
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Match information -->
+            <div class="fixture-info">
+                {{ match.formatted_date }}
+                <br>
+                <strong>Full Time</strong>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    {% endfor %}
 
 </div>
-
-{% endif %}
-
-{% endfor %}
 
 {% endblock %}

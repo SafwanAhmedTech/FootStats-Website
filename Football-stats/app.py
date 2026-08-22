@@ -410,6 +410,14 @@ def results():
 
     matches = data["matches"]
 
+    for match in matches:
+
+        dt = datetime.fromisoformat(
+            match["utcDate"].replace("Z", "+00:00")
+        )
+
+        match["formatted_date"] = dt.strftime("%d %B %Y")
+
     return render_template(
         "results.html",
         matches=matches
