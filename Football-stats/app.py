@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect
 import requests
+from dotenv import load_dotenv
 import os
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -8,7 +9,7 @@ import time
 #testing
 
 app = Flask(__name__)
-
+load_dotenv()
 
 CACHE = {}
 
@@ -20,7 +21,8 @@ LEAGUES = {
     "FL1": "Ligue 1"
 }
 
-
+API_KEY = os.getenv("API_KEY")
+FOOTBALL_DATA_KEY = os.getenv("FOOTBALL_DATA_KEY")
 
 @app.route("/")
 def home():
