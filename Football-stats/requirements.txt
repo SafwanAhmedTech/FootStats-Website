@@ -2,3 +2,4 @@ Flask
 requests
 tzdata
 gunicorn
+python-dotenv
