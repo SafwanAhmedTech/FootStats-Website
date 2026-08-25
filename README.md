@@ -1,6 +1,6 @@
 # ⚽ Football Stats
 
-Website URL - https://footstats-uu5g.onrender.com/
+Website URL - https://footstats-uu5g.onrender.com/ (keep in mind this website works best on pc)
 
 A modern football statistics website built with **Python**, **Flask**, and the **Football-Data.org API**.
 
