@@ -397,28 +397,55 @@ def fixtures():
 @app.route("/results")
 def results():
 
-    url = "https://api.football-data.org/v4/competitions/PL/matches"
-
     headers = {
         "X-Auth-Token": FOOTBALL_DATA_KEY
     }
 
-    response = requests.get(
-        url,
-        headers=headers
+    data = get_cached_data(
+
+        key="PL_RESULTS",
+
+        url="https://api.football-data.org/v4/competitions/PL/matches",
+
+        headers=headers,
+
+        params={
+            "status": "FINISHED",
+            "limit": 100
+        },
+
+        cache_time=300
+
     )
 
-    data = response.json()
+    matches = data.get("matches", [])
 
-    matches = data["matches"]
+    # Make sure only finished matches are shown
+    matches = [
+        match for match in matches
+        if match.get("status") == "FINISHED"
+    ]
 
+    # Convert UTC date to UK date
     for match in matches:
 
         dt = datetime.fromisoformat(
             match["utcDate"].replace("Z", "+00:00")
         )
 
-        match["formatted_date"] = dt.strftime("%d %B %Y")
+        uk_time = dt.astimezone(
+            ZoneInfo("Europe/London")
+        )
+
+        match["formatted_date"] = uk_time.strftime(
+            "%d %B %Y"
+        )
+
+    # Most recent results first
+    matches.sort(
+        key=lambda match: match["utcDate"],
+        reverse=True
+    )
 
     return render_template(
         "results.html",
