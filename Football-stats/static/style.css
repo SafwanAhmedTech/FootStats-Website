@@ -11,6 +11,9 @@ body{
 
     min-height:100vh;
     color:white;
+
+    display: flex;
+    flex-direction: column;
 }
 
 *{
@@ -752,4 +755,8 @@ footer a:hover {
     color:#d05cff;
     min-width:100px;
     text-align:center;
+}
+
+main {
+    flex: 1;
 }
