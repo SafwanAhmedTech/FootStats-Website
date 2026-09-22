@@ -276,7 +276,7 @@ button:hover{
 
     background:#8b0000;
 
-    transform:translateY(-2px);
+    transform: translateY(-8px) scale(1.02);
 
     box-shadow:0 6px 20px rgba(139,0,0,.4);
 
@@ -454,7 +454,7 @@ button:hover{
 
     background:#3a0a45;
 
-    transform:translateY(-8px) scale(1.03);
+    transform: translateY(-10px) scale(1.03);
 
     box-shadow:0 10px 30px rgba(208,92,255,.35);
 
@@ -498,7 +498,7 @@ button:hover{
 
 .team-card:hover{
 
-    transform:translateY(-8px) scale(1.03);
+    transform: translateY(-10px) scale(1.03);
 
     border-color:#ff0000;
 
@@ -528,7 +528,7 @@ button:hover{
 
 .card:hover{
 
-    transform:translateY(-8px);
+    transform: translateY(-10px) scale(1.03);
 
     border-color:#d05cff;
 
@@ -572,7 +572,7 @@ button:hover{
 
 .fixture-card:hover{
 
-    transform:translateY(-8px);
+    transform: translateY(-10px) scale(1.03);
 
     border-color:#d05cff;
 
