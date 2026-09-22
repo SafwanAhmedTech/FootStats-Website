@@ -760,3 +760,27 @@ footer a:hover {
 main {
     flex: 1;
 }
+
+.team-card,
+.card,
+.league-card,
+.fixture-card,
+.result-card,
+.match-card,
+.standings-card {
+    border: 1px solid #4c1a67;
+}
+
+.team-card:hover,
+.card:hover,
+.league-card:hover,
+.fixture-card:hover,
+.result-card:hover,
+.match-card:hover,
+.standings-card:hover {
+    border-color: #8b0000;
+    box-shadow:
+        0 0 0 1px #8b0000,
+        0 0 18px rgba(139, 0, 0, 0.75);
+    transform: translateY(-3px);
+}
