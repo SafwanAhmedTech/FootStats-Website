@@ -1,4 +1,4 @@
-# ⚽ Football Stats
+# Football Stats
 
 Website URL - https://footstats-uu5g.onrender.com/ (keep in mind this website works best on pc)
 
@@ -8,25 +8,25 @@ The application allows users to explore clubs from Europe's top leagues, view fi
 
 ---
 
-## 📸 Features
+## Features
 
-- 🔍 Search for clubs across multiple European leagues
-- 🏆 Browse teams by league
-- 📅 View upcoming fixtures
-- 📖 Detailed match pages
-- 📊 League standings
-- 📈 Team form (last 5 matches)
-- ⚽ Recent results
-- 🗓 Upcoming fixtures for each team
-- 👥 Squad information (where available on the Football-Data.org free plan)
-- 💜 Custom dark football-themed user interface
-- ⚡ Built-in caching to reduce API requests and improve performance
-- ⚠️ Error pages 404 and 500 in place in case of user error
-- 📱 Optimisations for mobile devices
+-  Search for clubs across multiple European leagues
+-  Browse teams by league
+-  View upcoming fixtures
+-  Detailed match pages
+-  League standings
+-  Team form (last 5 matches)
+-  Recent results
+-  Upcoming fixtures for each team
+-  Squad information (where available on the Football-Data.org free plan)
+-  Custom dark football-themed user interface
+-  Built-in caching to reduce API requests and improve performance
+-  Error pages 404 and 500 in place in case of user error
+-  Optimisations for mobile devices
 
 ---
 
-## 🌍 Supported Competitions
+## Supported Competitions
 
 - Premier League
 - La Liga
@@ -36,7 +36,7 @@ The application allows users to explore clubs from Europe's top leagues, view fi
 
 ---
 
-## 🛠 Technologies Used
+## Technologies Used
 
 - Python
 - Flask
@@ -47,7 +47,7 @@ The application allows users to explore clubs from Europe's top leagues, view fi
 
 ---
 
-## ⚡ Performance
+## Performance
 
 To minimise API requests and improve loading speeds, the application caches frequently requested data, including:
 
@@ -61,7 +61,7 @@ This significantly reduces the number of API calls made while keeping data reaso
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 football-stats/
@@ -87,7 +87,7 @@ football-stats/
 
 ---
 
-## 🚀 Installation
+## Installation
 
 Clone the repository
 
@@ -131,7 +131,7 @@ http://127.0.0.1:5000
 
 ---
 
-## ⚠ Limitations
+## Limitations
 
 This project uses the **Football-Data.org Free Plan**.
 
@@ -145,7 +145,7 @@ The website has been designed to handle missing data gracefully rather than disp
 
 ---
 
-## 🎯 Future Improvements
+## Future Improvements
 
 Potential future features include:
 
@@ -159,7 +159,7 @@ Potential future features include:
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 Created by **Safwan Ahmed**
 
@@ -174,7 +174,7 @@ This project was developed to improve my skills in:
 
 ---
 
-## 📄 Data Source
+## Data Source
 
 Football data provided by:
 
